@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제주를 소개합니다</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      color: #263238;
+      background-color: #f8fbfa;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 상단 메뉴 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid #e7efec;
+      backdrop-filter: blur(8px);
+    }
+
+    .navbar {
+      width: min(1100px, 90%);
+      height: 70px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: #00796b;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: #ff7043;
+    }
+
+    /* 메인 화면 */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 20px 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(0, 70, 67, 0.45), rgba(0, 70, 67, 0.55)),
+        url("https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=1600&q=80")
+        center / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 18px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 30px;
+      font-size: 15px;
+    }
+
+    .hero h1 {
+      margin-bottom: 20px;
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin-bottom: 34px;
+      font-size: clamp(16px, 2vw, 21px);
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 14px 28px;
+      color: #00695c;
+      background-color: white;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .hero-button:hover {
+      color: white;
+      background-color: #ff7043;
+      transform: translateY(-3px);
+    }
+
+    /* 공통 영역 */
+    section {
+      padding: 90px 20px;
+    }
+
+    .container {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-title {
+      margin-bottom: 12px;
+      color: #00695c;
+      font-size: 36px;
+      text-align: center;
+    }
+
+    .section-description {
+      max-width: 650px;
+      margin: 0 auto 45px;
+      color: #607d7b;
+      text-align: center;
+    }
+
+    /* 제주 소개 */
+    .about {
+      background-color: white;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 80, 70, 0.14);
+    }
+
+    .about-text h3 {
+      margin-bottom: 18px;
+      color: #263238;
+      font-size: 30px;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+      color: #546e6b;
+    }
+
+    .keywords {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .keyword {
+      padding: 8px 15px;
+      color: #00796b;
+      background-color: #e0f2f1;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* 관광지 카드 */
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .place-card {
+      overflow: hidden;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(28, 68, 62, 0.1);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .place-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 35px rgba(28, 68, 62, 0.17);
+    }
+
+    .place-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .place-content {
+      padding: 24px;
+    }
+
+    .place-content h3 {
+      margin-bottom: 10px;
+      color: #00695c;
+      font-size: 22px;
+    }
+
+    .place-content p {
+      color: #607d7b;
+      font-size: 15px;
+    }
+
+    /* 제주 음식 */
+    .food {
+      color: white;
+      background-color: #00695c;
+    }
+
+    .food .section-title {
+      color: white;
+    }
+
+    .food .section-description {
+      color: #d7efeb;
+    }
+
+    .food-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .food-item {
+      padding: 30px 18px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+    }
+
+    .food-icon {
+      margin-bottom: 12px;
+      font-size: 42px;
+    }
+
+    .food-item h3 {
+      margin-bottom: 6px;
+      font-size: 19px;
+    }
+
+    .food-item p {
+      color: #d7efeb;
+      font-size: 14px;
+    }
+
+    /* 하단 */
+    footer {
+      padding: 35px 20px;
+      color: #78909c;
+      background-color: #17332f;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* 모바일 */
+    @media (max-width: 850px) {
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .place-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .food-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        height: auto;
+        padding: 15px 0;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-menu {
+        gap: 16px;
+      }
+
+      .nav-menu a {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding-top: 150px;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+
+      .food-list {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 상단 메뉴 -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">JEJU ISLAND</a>
+
+      <ul class="nav-menu">
+        <li><a href="#home">홈</a></li>
+        <li><a href="#about">제주 소개</a></li>
+        <li><a href="#places">관광지</a></li>
+        <li><a href="#food">제주 음식</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 메인 화면 -->
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-tag">대한민국의 아름다운 섬</span>
+        <h1>제주를 소개합니다</h1>
+        <p>
+          푸른 바다와 한라산, 돌담길과 따뜻한 사람들이 함께하는<br />
+          특별한 섬 제주로 떠나보세요.
+        </p>
+        <a href="#about" class="hero-button">제주 알아보기</a>
+      </div>
+    </section>
+
+    <!-- 제주 소개 -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="section-title">제주는 어떤 곳일까요?</h2>
+        <p class="section-description">
+          제주는 대한민국 남쪽에 위치한 섬으로, 아름다운 자연환경과
+          독특한 문화가 조화를 이루는 곳입니다.
+        </p>
+
+        <div class="about-box">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1579169326371-ccb4e63f7889?auto=format&fit=crop&w=1000&q=80"
+              alt="제주의 아름다운 자연 풍경"
+            />
+          </div>
+
+          <div class="about-text">
+            <h3>자연과 문화가 살아 있는 섬</h3>
+
+            <p>
+              제주도는 화산 활동으로 만들어진 섬입니다. 섬의 중심에는
+              대한민국에서 가장 높은 산인 한라산이 자리하고 있습니다.
+            </p>
+
+            <p>
+              제주에는 바다, 오름, 숲, 폭포 등 다양한 자연환경이 있으며,
+              돌하르방과 해녀 문화처럼 제주만의 특별한 전통도 남아 있습니다.
+            </p>
+
+            <p>
+              사계절마다 서로 다른 풍경을 볼 수 있어 많은 사람이 찾는
+              대한민국의 대표적인 여행지입니다.
+            </p>
+
+            <div class="keywords">
+              <span class="keyword">한라산</span>
+              <span class="keyword">푸른 바다</span>
+              <span class="keyword">제주 오름</span>
+              <span class="keyword">돌하르방</span>
+              <span class="keyword">해녀 문화</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 관광지 -->
+    <section id="places">
+      <div class="container">
+        <h2 class="section-title">제주의 대표 관광지</h2>
+        <p class="section-description">
+          제주를 방문한다면 아름다운 자연을 간직한 대표 명소들을 만나보세요.
+        </p>
+
+        <div class="place-grid">
+          <article class="place-card">
+            <img
+              src="https://images.unsplash.com/photo-1596613830327-700b2475731b?auto=format&fit=crop&w=900&q=80"
+              alt="한라산 풍경"
+            />
+            <div class="place-content">
+              <h3>한라산</h3>
+              <p>
+                제주도의 중심에 위치한 대한민국 최고봉입니다. 계절마다
+                아름답고 다양한 자연 풍경을 보여줍니다.
+              </p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <img
+              src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=900&q=80"
+              alt="성산일출봉과 제주 바다"
+            />
+            <div class="place-content">
+              <h3>성산일출봉</h3>
+              <p>
+                바다 위로 떠오르는 일출이 아름다운 곳입니다. 정상에 오르면
+                제주 동쪽의 넓은 풍경을 감상할 수 있습니다.
+              </p>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <img
+              src="https://images.unsplash.com/photo-1582049116468-4d49781e028f?auto=format&fit=crop&w=900&q=80"
+              alt="제주의 푸른 바다"
+            />
+            <div class="place-content">
+              <h3>협재해수욕장</h3>
+              <p>
+                맑고 투명한 바다와 하얀 모래가 어우러진 해수욕장입니다.
+                제주를 대표하는 아름다운 해변 중 하나입니다.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제주 음식 -->
+    <section class="food" id="food">
+      <div class="container">
+        <h2 class="section-title">제주에서 맛볼 수 있는 음식</h2>
+        <p class="section-description">
+          제주에서만 더욱 특별하게 즐길 수 있는 대표 음식을 소개합니다.
+        </p>
+
+        <div class="food-list">
+          <div class="food-item">
+            <div class="food-icon">🥩</div>
+            <h3>제주 흑돼지</h3>
+            <p>쫄깃한 식감과 고소한 맛이 특징인 제주 대표 음식</p>
+          </div>
+
+          <div class="food-item">
+            <div class="food-icon">🍊</div>
+            <h3>제주 감귤</h3>
+            <p>상큼하고 달콤해 많은 사람에게 사랑받는 제주 특산물</p>
+          </div>
+
+          <div class="food-item">
+            <div class="food-icon">🐟</div>
+            <h3>갈치 요리</h3>
+            <p>신선한 제주 갈치로 만드는 갈치구이와 갈치조림</p>
+          </div>
+
+          <div class="food-item">
+            <div class="food-icon">🍜</div>
+            <h3>고기국수</h3>
+            <p>돼지고기 육수와 면을 함께 즐기는 따뜻한 제주 향토 음식</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 -->
+  <footer>
+    <p>© 2026 JEJU ISLAND INTRODUCTION</p>
+    <p>GitHub Pages 배포 실습용 웹페이지</p>
+  </footer>
+</body>
+</html>
